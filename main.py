@@ -3,10 +3,9 @@ import sys
 import six
 import pause
 import argparse
-import datetime
-from dateutil import parser as date_parser
 import logging.config
 from selenium import webdriver
+from dateutil import parser as date_parser
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
@@ -234,7 +233,7 @@ if __name__ == "__main__":
     parser.add_argument("--num-retries", type=int, default=1)
     args = parser.parse_args()
 
-    driver_ = None
+    driver = None
     if args.driver_type == "firefox":
         options = webdriver.FirefoxOptions()
         if args.headless:
@@ -244,7 +243,7 @@ if __name__ == "__main__":
             executable_path = "./bin/geckodriver_mac"
         elif "linux" in sys.platform:
             executable_path = "./bin/geckodriver_linux"
-        driver_ = webdriver.Firefox(executable_path=executable_path, firefox_options=options, log_path=os.devnull)
+        driver = webdriver.Firefox(executable_path=executable_path, firefox_options=options, log_path=os.devnull)
     elif args.driver_type == "chrome":
         options = webdriver.ChromeOptions()
         if args.headless:
@@ -254,9 +253,9 @@ if __name__ == "__main__":
             executable_path = "./bin/chromedriver_mac"
         elif "linux" in sys.platform:
             executable_path = "./bin/chromedriver_linux"
-        driver_ = webdriver.Chrome(executable_path=executable_path, chrome_options=options)
+        driver = webdriver.Chrome(executable_path=executable_path, chrome_options=options)
 
-    run(driver=driver_, username=args.username, password=args.password, url=args.url, shoe_size=args.shoe_size,
+    run(driver=driver, username=args.username, password=args.password, url=args.url, shoe_size=args.shoe_size,
         login_time=args.login_time, release_time=args.release_time, page_load_timeout=args.page_load_timeout,
         screenshot_path=args.screenshot_path, select_payment=args.select_payment, purchase=args.purchase,
         num_retries=args.num_retries)
